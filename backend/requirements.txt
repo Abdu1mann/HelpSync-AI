@@ -3,3 +3,5 @@ uvicorn
 groq
 python-dotenv
 langgraph
+chromadb
+tokenizers<1

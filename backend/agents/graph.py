@@ -1,6 +1,7 @@
 from typing import TypedDict
 from dotenv import load_dotenv
 from groq import Groq
+from agents.knowledge import search
 from langgraph.graph import StateGraph, START, END
 
 load_dotenv()
@@ -32,7 +33,7 @@ def supervisor(state):
     return {"agent": "general"}
 
 def answer(state):
-    return {"reply": ask(PROMPTS[state["agent"]], state["message"])}
+    return {"reply": ask(PROMPTS[state["agent"]] + " Company info: " + search(state["message"]), state["message"])}
 
 builder = StateGraph(State)
 builder.add_node("supervisor", supervisor)
@@ -42,3 +43,4 @@ for name in PROMPTS:
     builder.add_edge(name, END)
 builder.add_conditional_edges("supervisor", lambda state: state["agent"], list(PROMPTS))
 graph = builder.compile()
+
