@@ -11,5 +11,6 @@ collection = chromadb.Client().get_or_create_collection("helpdesk")
 collection.add(documents=DOCS, ids=[str(i) for i in range(len(DOCS))])
 
 def search(question):
-    found = collection.query(query_texts=[question], n_results=2)
+    found = collection.query(query_texts=[question], n_results=1)
     return " ".join(found["documents"][0])
+

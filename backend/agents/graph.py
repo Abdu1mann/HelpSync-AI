@@ -33,7 +33,7 @@ def supervisor(state):
     return {"agent": "general"}
 
 def answer(state):
-    return {"reply": ask(PROMPTS[state["agent"]] + " Company info: " + search(state["message"]), state["message"])}
+    return {"reply": ask(PROMPTS[state["agent"]] + " Use this company info only if it matches the problem: " + search(state["message"]), state["message"])}
 
 builder = StateGraph(State)
 builder.add_node("supervisor", supervisor)
@@ -43,4 +43,5 @@ for name in PROMPTS:
     builder.add_edge(name, END)
 builder.add_conditional_edges("supervisor", lambda state: state["agent"], list(PROMPTS))
 graph = builder.compile()
+
 
