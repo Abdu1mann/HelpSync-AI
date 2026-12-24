@@ -1,7 +1,8 @@
+import os
 import requests
 import streamlit as st
 
-API = "http://127.0.0.1:8000"
+API = os.environ.get("API_URL", "http://127.0.0.1:8000")
 st.title("HelpSync AI")
 st.session_state.setdefault("chat", [])
 
@@ -20,3 +21,4 @@ for t in requests.get(API + "/tickets", timeout=30).json():
     if t["status"] == "open" and st.sidebar.button("Close #" + number):
         requests.post(API + "/tickets/" + number + "/close", timeout=30)
         st.rerun()
+
